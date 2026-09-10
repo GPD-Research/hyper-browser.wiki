@@ -1,9 +1,12 @@
-Welcome to the hyper-browser wiki!
+### Welcome to the hyper-browser wiki!
+
+
+
 I have been working HARD on this app. A good file browser with a solid gallery mode for images handles two birds with one stone. Creating this type of app has been considerably more challenging that I would have originally expected. 
 
 My main focus is on the gallery at this time. The file browser works great. But as a photographer I want to ensure the gallery is better than your typical gallery. The idea is to offer true RAW rendering when the user wants it. Browsing the gallery is done the way most galleries work. The RAW files are not really displayed honestly. They look fine, but if you zoom in, it isn't the actual RAW file data. In Hyper Browser, you have the option to toggle RAW reality. You can actually inspect your real RAW data. You can see all the glorious detail without some cheap compression ripping up the photo. 
 
-Of course, it renders jpg and png as well. That is the easy part. 
+Of course, it renders jpg, gif and png as well. That is the easy part. 
 
 It technically works with tiff files. Even HUGE ones, like you would find on the Hubble Space Telescope website. I pushed the app hard by using a particular Hubble photo of the Carina Nebula, a whopping 501 MB tiff! 
 
