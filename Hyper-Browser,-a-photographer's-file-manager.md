@@ -1,5 +1,6 @@
 ### Welcome to the hyper-browser wiki!
 
+<img width="1220" height="2712" alt="Screenshot_20260910-133954_Hyper Browser" src="https://github.com/user-attachments/assets/368661e3-3aee-4884-87a0-6506693f5167" />
 
 
 I have been working HARD on this app. A good file browser with a solid gallery mode for images handles two birds with one stone. Creating this type of app has been considerably more challenging that I would have originally expected. 
@@ -24,7 +25,13 @@ As far as the file browser goes, you get a nice two tree presentation with vario
 
 I added the ability to rename files too. It comes in handy. Maybe you don't want to load every image into another app just to 'Save As' to change the name. Just change the name in the file tree view. Simple, fast, and efficient. 
 
+<img width="1220" height="2712" alt="Screenshot_20260910-135433_Google" src="https://github.com/user-attachments/assets/957c3bcd-35ea-4496-bb46-c18505806ce9" />
+
+
 I have three themes so far. Light, Dark and Hacker. Hacker is my favorite: light green on flat black. Looks great on OLED, it is clear and easy to read. I do plan to add more themes like an Astro theme where it is red on black. Some people like that for being easy on the eyes at night. 
+
+ s
+<img width="1220" height="2712" alt="Screenshot_20260910-135357_Hyper Browser" src="https://github.com/user-attachments/assets/2d441fe2-d48f-40eb-b237-71e98298bd85" />
 
 The layout is meant to be clean and the operations should be pretty quick. I haven't found any significant lags anywhere. There is a slight 1 second lag for loading a Google Drive into one of the two trees. But that is pretty much inevitable and it works fine. The idea is that Google Drive users can move files to and from their Google Drive to their phone or tablet and even do some major sorting and reorganizing of their Google Drive, something made easy with file tree viewing. You can load your same Google Drive in both panes to shuffle files around the drive to clean it up. Likewise, if you load your device's root folder in both panes, you can move stuff around your phone and get it lean and tidy pretty quick. But having your device's root in one pane and the Google Drive in the other is the intended mode, so you can offload images to the cloud or grab things in your cloud and put them on your device. 
 
