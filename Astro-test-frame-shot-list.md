@@ -2,7 +2,7 @@
 
 Shoot everything in **RAW** (uncompressed if the body offers it). Turn **off** any in-camera
 lens/shading compensation and long-exposure noise reduction. Manual lenses report nothing in EXIF,
-so **put the lens and aperture in the filename**, e.g. `wide_tak50_f1.8_a7r3.ARW`.
+so **put the lens and aperture in the filename**, e.g. `wide_tak55_f1.8_a7r3.ARW` or `wide_23mm_f2_a6000.ARW`.
 
 One frame each is enough. Three of the flats is better if it's no trouble — they average.
 
@@ -16,8 +16,8 @@ A print-friendly copy for use in the field: [astro-shot-list.pdf](samples/astro-
 
 | # | Body | Lens | Aperture | Shot |
 |---|------|------|----------|------|
-| 1 | A7R | Takumar 50mm | f/1.8 wide open | Wide field night sky, plain sky, **no foreground** |
-| 2 | A7R | Takumar 50mm | f/1.8 wide open | **Flat** (see below), same lens and aperture |
+| 1 | A7R | Takumar 55mm | f/1.8 wide open | Wide field night sky, plain sky, **no foreground** |
+| 2 | A7R | Takumar 55mm | f/1.8 wide open | **Flat** (see below), same lens and aperture |
 
 These two together let me check a fit made from frame 1 against the truth in frame 2. If they
 match within a few percent, the algorithm is validated and no flat is ever needed again.
@@ -26,8 +26,8 @@ match within a few percent, the algorithm is validated and no flat is ever neede
 
 | # | Body | Lens | Aperture | Shot |
 |---|------|------|----------|------|
-| 3 | A6000 | APS-C native lens, **widest focal length** | wide open | Wide field night sky |
-| 4 | A6000 | same lens, same focal length | same aperture | **Flat** |
+| 3 | A6000 | 23mm APS-C lens | wide open | Wide field night sky |
+| 4 | A6000 | 23mm APS-C lens | same aperture | **Flat** |
 
 APS-C-native lenses have barely enough image circle for the sensor, so these should vignette hard.
 This pair is worth more to the vignetting work than anything else on the list.
@@ -36,10 +36,10 @@ This pair is worth more to the vignetting work than anything else on the list.
 
 | # | Body | Lens | Aperture | Shot |
 |---|------|------|----------|------|
-| 5 | A6000 | Takumar 50mm | f/1.8 | Wide field night sky |
-| 6 | A6000 | Takumar 50mm | f/1.8 | **Flat** |
+| 5 | A6000 | Takumar 55mm | f/1.8 | Wide field night sky |
+| 6 | A6000 | Takumar 55mm | f/1.8 | **Flat** |
 
-Same lens as #1 and #2, so the only variable is the sensor: photosite size, black level, green
+Same 55mm as #1 and #2, so the only variable is the sensor: photosite size, black level, green
 split, read noise. The APS-C body only sees the centre of a 35mm image circle, so expect *mild*
 falloff — that is the point. It is the do-no-harm case, where a fit could invent a correction that
 isn't there.
@@ -48,7 +48,7 @@ isn't there.
 
 | # | Body | Lens | Aperture | Shot |
 |---|------|------|----------|------|
-| 7 | A7R | Takumar 50mm | f/1.8 | Landscape astro: sky **with a treeline or horizon** in frame |
+| 7 | A7R | Takumar 55mm | f/1.8 | Landscape astro: sky **with a treeline or horizon** in frame |
 | 8 | A6000 | Takumar 135mm | f/3.5 or wide open | Lunar, moon centred |
 
 #7 breaks the assumption that every annulus sees the same sky, and tells me how hard to make the
@@ -59,7 +59,7 @@ supplied (`_DSC2596`) covers the full-frame side, so this one is optional.
 
 | # | Body | Lens | Aperture | Shot |
 |---|------|------|----------|------|
-| 9 | A7R | Takumar 50mm | **f/5.6** | Wide field night sky, plus a flat at f/5.6 |
+| 9 | A7R | Takumar 55mm | **f/5.6** | Wide field night sky, plus a flat at f/5.6 |
 
 Same lens and body at a second aperture gives a second falloff magnitude to check the fit tracks
 the optics rather than fitting noise. Nice to have, not needed.
