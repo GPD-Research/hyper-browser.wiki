@@ -73,6 +73,25 @@ Fast, adapted or non-telecentric lenses produce steep ray angles at the frame ed
 
 The green split supplies the noise model, the noise model drives the VST denoise, and superpixel mode sidesteps demosaic artefacts altogether. The result is an astro path that never runs the normal demosaicer and is *faster* than the current developed view rather than slower.
 
+## Pipeline shape, and the choice of reconstruction
+
+Everything that must happen on the CFA grid — black level, flat field, green equalisation, VST denoise — runs first. Then exactly one reconstruction step turns the mosaic into RGB. Then the colour matrix and curve run on RGB. Superpixel does not precede a demosaic; it *is* that one reconstruction step, at half linear resolution, and an interpolating demosaic is the alternative choice for the same slot.
+
+Interpolators, worst to best for star fields:
+
+- **AHD** is actively wrong here despite being a good general default. It is edge directed, and an undersampled star resembles an edge from every direction at once, so it produces coloured cross artefacts on exactly the objects of interest.
+- **Bilinear**, the current developed view's choice, smears and tints point sources but at least does so predictably.
+- **VNG** is the traditional astro recommendation: it selects among gradient directions rather than averaging blindly, handling smooth sky and isolated points far better. Soft, which matters little here.
+- **LMMSE** is the best practical option on noisy data specifically, which a single night-sky frame always is. Heavy; likely too heavy at 17.8 MP in Kotlin outside a tile.
+- **Superpixel** performs no interpolation at all, so there is nothing to produce false colour or maze texture, at the cost of half the linear resolution. Fastest and highest fidelity per output pixel.
+
+Two ordering and post-reconstruction details are worth more than the choice of interpolator:
+
+- **Chroma smoothing after reconstruction.** Most visible star fringing is chroma error rather than luma. Blurring only the colour difference channels over a couple of pixels removes fringes while leaving star cores sharp, in one O(n) pass. Highest value per unit cost in this stage.
+- **White balance before reconstruction, not after.** Interpolation assumes neighbouring channels have comparable magnitudes. Night-sky frames are heavily unbalanced, so that assumption fails and colour error is introduced before white balance can correct it. The current developed pipeline reconstructs first and balances after, which is fine for daylight and should be reversed on the astro path.
+
+Suggested settings: superpixel as the astro default, VNG plus chroma smoothing as the full-resolution option, AHD avoided.
+
 ## Guided filtering, and why the camera's JPEG is the wrong guide
 
 Using the embedded JPEG to shape a spatial filter is guided filtering, a real technique that runs at box-filter cost. It is the wrong guide for astro specifically: the camera has already crushed everything near the noise floor to black and sharpened what remains, so as a guide it asks for smoothing over exactly the faint nebulosity and dust that the mode exists to preserve, and asks for detail preservation only at star cores, which need no help. Self-guided filtering — a smoothed green plane guiding its own denoise — keeps the same O(n) structure with a guide that still contains the faint signal.
@@ -81,7 +100,7 @@ Using the embedded JPEG to shape a spatial filter is guided filtering, a real te
 
 1. Per-plane vignetting correction fitted from the sensor data, with a strength slider, off by default. Promoted to first because it is the only item here that nothing else in a single-frame workflow does.
 2. An Astro toggle beside Tune doing black-level-accurate subtraction, per-channel highlight reconstruction and the piecewise shadow-lift/highlight-rolloff curve. No new pipeline, no performance risk.
-3. Superpixel rendering as the astro path's demosaic, replacing bilinear interpolation. Cheaper than what exists, and removes star fringing rather than trading it for something.
+3. Superpixel reconstruction as the astro path's default, replacing bilinear interpolation, with white balance moved ahead of reconstruction and a chroma smoothing pass after it. Cheaper than what exists, and removes star fringing rather than trading it for something. VNG as the full-resolution alternative if wanted.
 4. Sky gradient removal as a separate toggle, fitting the planar term alongside the radial one.
 5. Anscombe VST with per-plane edge-aware denoise, its noise model estimated from G1 − G2, at render scale for the fit view and full resolution only when zoomed or saving.
 
