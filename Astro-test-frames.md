@@ -30,3 +30,6 @@ Outstanding caveat: without a matching flat there is no way to separate how much
 - A landscape astro frame with a treeline or horizon, the known failure case for annulus statistics.
 - The same four cases from the a6000, for an APS-C body with larger, older photosites and different black level and green split behaviour.
 - Ideally a frame from a fast or adapted lens with falloff worse than the 0.55 stops above.
+
+These are written out as specific body and lens combinations, in priority order, on the
+[Astro test frame shot list](Astro-test-frame-shot-list).
