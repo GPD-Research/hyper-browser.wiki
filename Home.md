@@ -5,3 +5,4 @@ Welcome to the hyper-browser wiki!
 - [RAW inspector reference set](RAW-inspector-reference-set) — one frame as shot, as developed, and as edited
 - [Astro render mode design notes](Astro-render-mode-design-notes) — ideas under consideration, not yet built
 - [Astro test frames](Astro-test-frames) — raw frames and what the sensor data measures
+- [Astro test frame shot list](Astro-test-frame-shot-list) — the frames still to capture, and how to shoot a flat
