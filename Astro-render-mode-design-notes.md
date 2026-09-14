@@ -51,6 +51,28 @@ In-camera shading compensation only applies when the lens identifies itself and 
 
 Comparing the raw's radial profile with the embedded JPEG's is not useful as a filter, but is a cheap diagnostic: it shows directly whether a given body and lens combination received any in-camera correction, rather than leaving it to impression.
 
+## Using the two green planes
+
+A Bayer quad carries two green photosites sampling almost the same light. That redundancy is worth more in astro than anywhere else.
+
+### G1 − G2 as a signal-free noise map
+
+Subtracting the two greens cancels most of the scene and leaves noise. Divided by √2 it gives a per-frame measurement of noise against signal level — which is exactly the gain and read noise the generalised Anscombe transform needs. The VST option therefore requires no sensor database and no user input: the frame calibrates itself from its own green split. Sites where the difference is far out of family are hot pixels or cosmic ray hits, identified in the same pass.
+
+### Superpixel rendering, with no demosaic at all
+
+Collapse each 2×2 quad to one output pixel: R, (G1+G2)/2, B. Half the linear resolution, but no interpolation of any kind, so no false colour on stars, no maze artefacts, √2 less noise in green, and a quarter of the pixels to process.
+
+For undersampled star fields this is arguably more correct than demosaicing rather than a compromise. A star landing on a single photosite is the case bilinear interpolation handles worst: it smears the point and tints it. Astrophotographers choose superpixel output deliberately for this reason. It is also the cheapest renderer available here, which suits the app.
+
+### Green split as a corner diagnostic
+
+Fast, adapted or non-telecentric lenses produce steep ray angles at the frame edges, and microlens and crosstalk asymmetry then make G1 and G2 diverge systematically — the source of labyrinth texture after demosaic. Measuring that divergence radially both detects it and allows the two green planes to be equalised before demosaic. It reuses the annulus machinery of the flat-field fit, so it costs almost nothing once that exists.
+
+### How these interlock
+
+The green split supplies the noise model, the noise model drives the VST denoise, and superpixel mode sidesteps demosaic artefacts altogether. The result is an astro path that never runs the normal demosaicer and is *faster* than the current developed view rather than slower.
+
 ## Guided filtering, and why the camera's JPEG is the wrong guide
 
 Using the embedded JPEG to shape a spatial filter is guided filtering, a real technique that runs at box-filter cost. It is the wrong guide for astro specifically: the camera has already crushed everything near the noise floor to black and sharpened what remains, so as a guide it asks for smoothing over exactly the faint nebulosity and dust that the mode exists to preserve, and asks for detail preservation only at star cores, which need no help. Self-guided filtering — a smoothed green plane guiding its own denoise — keeps the same O(n) structure with a guide that still contains the faint signal.
@@ -59,7 +81,8 @@ Using the embedded JPEG to shape a spatial filter is guided filtering, a real te
 
 1. Per-plane vignetting correction fitted from the sensor data, with a strength slider, off by default. Promoted to first because it is the only item here that nothing else in a single-frame workflow does.
 2. An Astro toggle beside Tune doing black-level-accurate subtraction, per-channel highlight reconstruction and the piecewise shadow-lift/highlight-rolloff curve. No new pipeline, no performance risk.
-3. Sky gradient removal as a separate toggle, fitting the planar term alongside the radial one.
-4. Anscombe VST with per-plane edge-aware denoise, at render scale for the fit view and full resolution only when zoomed or saving.
+3. Superpixel rendering as the astro path's demosaic, replacing bilinear interpolation. Cheaper than what exists, and removes star fringing rather than trading it for something.
+4. Sky gradient removal as a separate toggle, fitting the planar term alongside the radial one.
+5. Anscombe VST with per-plane edge-aware denoise, its noise model estimated from G1 − G2, at render scale for the fit view and full resolution only when zoomed or saving.
 
 If steps 1 and 2 already look right on real frames, the rest becomes optional rather than load-bearing.
