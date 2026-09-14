@@ -25,11 +25,31 @@ The original suggestion was to compare a rotated copy of the embedded JPEG again
 The reasoning holds. Two practical refinements:
 
 - Rotation is one instance of the general trick, and annulus statistics are the cheaper instance. Walking radially out from the optical centre and taking a median or low percentile of each thin annulus sees straight past the stars, since they are a tiny fraction of any annulus, and produces the falloff curve in one pass instead of one resample per rotation angle. Fit a low-order radial polynomial, or the classic cos⁴ model, to that curve to get the flat.
-- The embedded JPEG is the wrong surface to measure. It is gamma encoded, while vignetting is multiplicative in linear light, so a fit made directly on it is wrong by the gamma exponent. Worse, most cameras apply their own lens shading profile when rendering that JPEG — Sony writes the parameters into the maker notes — so it can show far less falloff than the sensor data actually has, and a flat derived from it would under-correct. The green plane of the raw is the honest estimator and is already in hand at that point in the pipeline.
+- The embedded JPEG is the wrong surface to measure. It is gamma encoded, while vignetting is multiplicative in linear light, so a fit made directly on it is wrong by the gamma exponent. It can also carry whatever shading compensation the camera chose to apply, in which case it shows less falloff than the sensor data actually has and a flat derived from it under-corrects — though with adapted or manual lenses the camera has no profile to apply and the two agree. The green plane of the raw is the honest estimator and is already in hand at that point in the pipeline.
 
 Related and worth separating: light pollution and airglow produce a broadly *linear* gradient across the frame, while vignetting is *radial*. Fitting both terms lets sky gradient be subtracted and falloff divided out independently. The sky gradient correction is wanted on nearly every wide-field frame; the flat is not, so they deserve separate toggles.
 
 Both must be toggles regardless. A lunar frame, or any bright central subject, *is* a radial brightness excess, and the fit will happily identify the subject as vignetting and flatten it. A per-annulus median resists this better than a mean, but is not immune.
+
+### Why this is the most valuable item here
+
+In-camera shading compensation only applies when the lens identifies itself and the option is enabled. With adapted glass, a manual lens, or a telescope, nothing is applied — which is exactly the case where falloff is worst, because the image circle was never designed for the sensor. This matches what the project's own a6000 and a7R IIIa produce in practice. A single-frame shooter who does not stack and does not shoot flats currently has no good fix for this, in this app or elsewhere; a flat synthesised from the light frame itself is that fix, and it needs nothing but the pixels already in hand.
+
+### Mechanics
+
+- Subtract black level first. A pedestal left in place flattens the measured curve and makes the division wrong.
+- Fit each CFA plane separately — R, G1, G2, B — rather than a single luminance curve. Vignetting is wavelength dependent, so corners usually go cool or magenta as well as dark, and per-plane fitting corrects the colour cast at the same time. This is free, since the data is still on the Bayer grid at that point, and the colour cast is the part hardest to fix in post.
+- Take a per-annulus median (or an upper percentile, see below) walking out from the optical centre, normalise the centre to 1, fit a low-order even polynomial in r² of the cos⁴ family, then divide.
+- Fit the centre position as two extra parameters. Adapters and tilted telescope trains give falloff that is not concentric with the sensor.
+
+### Failure modes, both arguing for a strength slider rather than an on/off
+
+- Corner noise. Correcting two stops in the corner multiplies the noise there fourfold. A 0–100% strength control takes most of the falloff out without turning the corners to mush, and pairs naturally with the denoise step if that lands.
+- Foreground in frame. A treeline or horizon breaks the assumption that every annulus sees statistically the same sky: the dark foreground drags those annuli down and the fit over-brightens that side. A per-annulus upper percentile handles the common case where sky is the bright part, but a landscape astro frame will need the slider pulled back or the toggle off.
+
+### Raw against embedded JPEG, as a diagnostic
+
+Comparing the raw's radial profile with the embedded JPEG's is not useful as a filter, but is a cheap diagnostic: it shows directly whether a given body and lens combination received any in-camera correction, rather than leaving it to impression.
 
 ## Guided filtering, and why the camera's JPEG is the wrong guide
 
@@ -37,8 +57,9 @@ Using the embedded JPEG to shape a spatial filter is guided filtering, a real te
 
 ## Suggested order of work
 
-1. An Astro toggle beside Tune doing black-level-accurate subtraction, per-channel highlight reconstruction and the piecewise shadow-lift/highlight-rolloff curve. No new pipeline, no performance risk, and the bulk of the visible gain.
-2. Sky gradient and vignetting fits from the raw green plane, as two independent toggles, both off by default.
-3. Anscombe VST with per-plane edge-aware denoise, at render scale for the fit view and full resolution only when zoomed or saving.
+1. Per-plane vignetting correction fitted from the sensor data, with a strength slider, off by default. Promoted to first because it is the only item here that nothing else in a single-frame workflow does.
+2. An Astro toggle beside Tune doing black-level-accurate subtraction, per-channel highlight reconstruction and the piecewise shadow-lift/highlight-rolloff curve. No new pipeline, no performance risk.
+3. Sky gradient removal as a separate toggle, fitting the planar term alongside the radial one.
+4. Anscombe VST with per-plane edge-aware denoise, at render scale for the fit view and full resolution only when zoomed or saving.
 
-If step 1 already looks right on real frames, steps 2 and 3 become optional rather than load-bearing.
+If steps 1 and 2 already look right on real frames, the rest becomes optional rather than load-bearing.
