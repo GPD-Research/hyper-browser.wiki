@@ -24,7 +24,37 @@ Outstanding caveat: without a matching flat there is no way to separate how much
 - Far-corner sky sits at a median of 512.0 DN raw against a stated black level of 512, mean 511.19. The camera's declared black level is accurate to within a DN, so black level subtraction needs no correction term for this body.
 - An annulus-median fit reads this frame as roughly 29 stops of falloff, because beyond half radius the sky *is* black. This is the clean argument for an automatic guard rather than relying on the toggle: real lens vignetting is smooth, monotonic and essentially never exceeds two and a half to three stops, so a measured profile steeper than that, or one shaped as a plateau followed by a cliff, is a subject rather than optics. The correction should decline to apply itself and say why.
 
-## Still wanted
+## Shot-list frames, 2026-09-14 (a7R IIIa and a6000)
+
+Archives (`.tar.xz`, one ARW each) are in the repo root on `main`. All ISO 100, manual lenses (no lens EXIF, so no in-camera shading correction). Both bodies: black 512, white 16383, RGGB. Measured on the black-subtracted CFA planes in 32×32-photosite cells; "fit" is the joint model the design notes propose (even polynomial in r², 3 terms, plus a planar gradient, centre searched ±8%), on G1.
+
+| # | Frame | Centre (DN) | Corner/centre | Fit falloff | Fit residual (rms) | Notes |
+|---|-------|------------:|--------------:|------------:|-------------------:|-------|
+| 1 | A7R 55mm f/1.8 wide field | 59 | 0.367 | 1.44 st | 0.011 | Clean, concentric. R corner 0.325, B 0.368: corners go slightly cyan. |
+| 9 | A7R 55mm f/5.6 wide field | 18 | 0.861 | 0.19 st | 0.019 | Same lens two stops down: falloff drops from 1.44 to 0.19 st, so the fit tracks the optics. |
+| 5 | a6000 55mm f/1.8 wide field | 48 | 0.625 | 0.71 st | 0.026 | |
+| 5b | a6000 55mm f/1.8 wide field (13 s) | 92 | 0.652 | 0.68 st | 0.014 | Agrees with #5 to 0.03 st. |
+| 3 | a6000 23mm f/1.2 wide field | 68 | 0.191 | 2.15 st | 0.108 | Has a treeline bottom right and a post on the left edge, so it is a foreground frame as well. |
+| 7 | A7R 55mm f/1.8 landscape | 57 | 0.096 | 5.26 st | 0.191 | Treeline along the bottom. Fit is nonsense, as expected. |
+| 7b | a6000 55mm f/1.8 landscape | 56 | 0.518 | 0.76 st | 0.133 | Trees in one corner only. Falloff looks plausible, residual does not. |
+| 4 | a6000 23mm f/1.2 flat | clipped | — | — | — | See below. |
+| 6 | a6000 55mm f/1.8 flat | clipped | — | — | — | See below. |
+
+### What these show
+
+- **Cross-sensor check passes without a flat.** The a6000 sees the centre 65% of the 35 mm image circle (diagonal 28.2 / 43.3 mm). Evaluating frame 1's full-frame fit at r = 0.651 predicts an a6000 corner of **0.620**; frames 5 and 5b measure **0.625** and **0.652** (fit 0.611 / 0.623). Two bodies, two sensors, one lens, and the fit agrees with itself to about 0.05 stops.
+- **Aperture tracking passes.** Frame 9 against frame 1: 0.19 st at f/5.6 against 1.44 st at f/1.8.
+- **Two guards, not one.** The steepness guard (>3 st) catches frame 7 (5.3 st) but not frame 7b (0.76 st), where trees fill one corner. Fit residual separates them cleanly: clean sky frames sit at 0.011–0.026, every frame with foreground at 0.108 or more. A residual threshold around 0.05 declines 3, 7 and 7b and accepts 1, 5, 5b and 9.
+- **The flats are not usable as ground truth.** In both, the green planes are clipped over the whole centre (26% and 34% of all photosites at white level, out to about 60% radius), so green falloff cannot be read. Red and blue are not clipped, but the illumination is not even: both frames show a bright disc with near-black corners, and the 55mm flat reads about 2 stops in red where the sky frames from the same lens and body read 0.7. The two flats are also 10 seconds apart with almost identical profiles, which suggests the light source, not the lens, set their shape.
+
+### Still wanted
+
+- **#2, the a7R flat at 55mm f/1.8** — still the most valuable frame.
+- **Redo #4 and #6**: expose so the histogram peak sits mid-scale with nothing touching the right edge (the 1/40 s used here needs roughly 2–3 stops less), lit by a truly even source (twilight sky straight up, or a white T-shirt over the hood pointed at it), not a lamp or screen.
+- Optional: #8 (a6000 lunar) and the f/5.6 flat for #9.
+- A clean, foreground-free 23mm f/1.2 sky frame, since #3 has trees in it.
+
+## Still wanted (from the first two frames)
 
 - A genuine flat, or an evenly lit wall or blue sky at the same lens and aperture, to separate lens falloff from sky gradient.
 - A landscape astro frame with a treeline or horizon, the known failure case for annulus statistics.
