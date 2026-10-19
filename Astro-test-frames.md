@@ -47,9 +47,17 @@ Archives (`.tar.xz`, one ARW each) are in the repo root on `main`. All ISO 100, 
 - **Two guards, not one.** The steepness guard (>3 st) catches frame 7 (5.3 st) but not frame 7b (0.76 st), where trees fill one corner. Fit residual separates them cleanly: clean sky frames sit at 0.011–0.026, every frame with foreground at 0.108 or more. A residual threshold around 0.05 declines 3, 7 and 7b and accepts 1, 5, 5b and 9.
 - **The flats are not usable as ground truth.** In both, the green planes are clipped over the whole centre (26% and 34% of all photosites at white level, out to about 60% radius), so green falloff cannot be read. Red and blue are not clipped, but the illumination is not even: both frames show a bright disc with near-black corners, and the 55mm flat reads about 2 stops in red where the sky frames from the same lens and body read 0.7. The two flats are also 10 seconds apart with almost identical profiles, which suggests the light source, not the lens, set their shape.
 
+### #2 — a7R flat, 55mm f/1.8 (delivered by chat attachment, not in the repo)
+
+- Good flat. 1/40 s, ISO 100, nothing clipped (green centre 1413 DN, peak 2014). Smooth, concentric (centre within 2% of the sensor centre), achromatic. The radial model fits it to 0.6% rms.
+- True falloff: corner/centre **0.311, 1.69 stops** (R 0.300, B 0.315).
+- Frame 1's self-fit read 0.367, 1.45 stops. So the self-fit **under-reads falloff by about 0.24 stops**.
+- The cause is additive, not shape. Regressing frame 1 cell by cell on the flat gives `sky = 55.2 × flat + 4.8 DN + vertical gradient (15 DN top to bottom)` in green, and the residual is 1.2 DN, i.e. noise. Blue gives the same result (4.6 DN), red 1.0 DN. The radial shape of the sky frame matches the flat exactly. What differs is a ~5 DN pedestal on a ~55 DN sky, which does not vignette.
+- From one frame, a constant pedestal and radial falloff cannot be told apart (`A·V(r) + c` is just another `V(r)`). So the fit needs the black level to be right to within a DN or two at long exposure. The stated 512 was exact on the short lunar frame, but a 6 s frame may carry dark current or veiling flare on top. A matching **dark frame** (cap on, same exposure and ISO) will show which. If it reads ~517, it is dark signal, and the app should take black from the frame (masked pixels) instead of the header. If it reads 512, it is flare, and the correction needs a small pedestal allowance.
+
 ### Still wanted
 
-- **#2, the a7R flat at 55mm f/1.8** — still the most valuable frame.
+- **A7R dark frame**: lens cap on, 6 s, ISO 100, same as #1.
 - **Redo #4 and #6**: expose so the histogram peak sits mid-scale with nothing touching the right edge (the 1/40 s used here needs roughly 2–3 stops less), lit by a truly even source (twilight sky straight up, or a white T-shirt over the hood pointed at it), not a lamp or screen.
 - Optional: #8 (a6000 lunar) and the f/5.6 flat for #9.
 - A clean, foreground-free 23mm f/1.2 sky frame, since #3 has trees in it.
