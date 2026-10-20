@@ -26,7 +26,7 @@ Outstanding caveat: without a matching flat there is no way to separate how much
 
 ## Shot-list frames, 2026-09-14 (a7R IIIa and a6000)
 
-Archives (`.tar.xz`, one ARW each) are in the repo root on `main`. All ISO 100, manual lenses (no lens EXIF, so no in-camera shading correction). Both bodies: black 512, white 16383, RGGB. Measured on the black-subtracted CFA planes in 32×32-photosite cells; "fit" is the joint model the design notes propose (even polynomial in r², 3 terms, plus a planar gradient, centre searched ±8%), on G1.
+Archives (`.tar.xz`, one ARW each) were removed from the repo; the frames are being reshot for SimpleStax. All ISO 100, manual lenses (no lens EXIF, so no in-camera shading correction). Both bodies: black 512, white 16383, RGGB. Measured on the black-subtracted CFA planes in 32×32-photosite cells; "fit" is the joint model the design notes propose (even polynomial in r², 3 terms, plus a planar gradient, centre searched ±8%), on G1.
 
 | # | Frame | Centre (DN) | Corner/centre | Fit falloff | Fit residual (rms) | Notes |
 |---|-------|------------:|--------------:|------------:|-------------------:|-------|
